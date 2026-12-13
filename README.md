@@ -35,10 +35,10 @@ The plugin works where the game's rules run: in single player, and on the host o
 
 ## Tested with
 
-- Diablo II: Resurrected 3.4.95041 (Steam) with D2RLoader 1.4.0-beta, single player: version 1.0.1 in normal play with a Whirlwind barbarian. Gear procs fired during Whirlwind.
+- Diablo II: Resurrected 3.4.95041 (Steam) with D2RLoader 1.4.1-beta and 1.4.0-beta, single player: version 1.0.1 in normal play with a Whirlwind barbarian. Gear procs fired during Whirlwind.
 - An earlier build, tested on 2026-11-28 with the Rift runeword: Tornado and Frozen Orb were cast during the spins.
 - The cases the plugin leaves alone (other events, other uninterruptable skills, casters not in Whirlwind) are checked in the offline test on a made-up game, not watched in play.
-- Not tested: TCP/IP games (hosting or joining), D2RLoader 1.4.1, D2RLoader 1.3.1-beta with this version, and "on kill" procs during Whirlwind.
+- Not tested: TCP/IP games (hosting or joining), D2RLoader 1.3.1-beta with this version, and "on kill" procs during Whirlwind.
 
 At every start the plugin looks up each game routine it uses by its bytes and cross-checks them (both cast routines must test the same state with the same routine, run the same effect routine, and be the ones the handler calls). If anything differs, for example after a game or loader update, it changes nothing and says so in its log.
 
@@ -63,7 +63,7 @@ With the game closed, copy `d2rl-whirlwind-procs.dll` into `d2rloader\plugins` i
 
 The plugin installs its two hooks through the loader's hook service. The on-attack / on-striking handler is the only caller that gives the cast routines 1 as their last argument; every other caller gives 0. That argument decides, not the caller's address: under D2RLoader the handler's cast is called from the loader's own core.
 
-D2RLoader 1.4.0-beta puts its own routine, SetupItemSkill in D2RCore.dll, in the place of the game's item skill effect routine; it hands everything on to the game's routine and gives back its answer. The plugin accepts it only in exactly that form (a jump in the loader's section of the game image to the routine D2RCore.dll exports under that name) and calls it the way the cast routines do. Under D2RLoader 1.3.1-beta the effect routine is still the game's own.
+D2RLoader 1.4.0-beta and 1.4.1-beta put their own routine, SetupItemSkill in D2RCore.dll, in the place of the game's item skill effect routine; it hands everything on to the game's routine and gives back its answer. The plugin accepts it only in exactly that form (a jump in the loader's section of the game image to the routine D2RCore.dll exports under that name) and calls it the way the cast routines do. Under D2RLoader 1.3.1-beta the effect routine is still the game's own.
 
 The details, with the game's addresses, are at the top of `src/whirlwind-procs.cpp`.
 
